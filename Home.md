@@ -1,0 +1,61 @@
+# Nexus Benchmark Token Studio
+
+**Version 1.0.1**
+
+Measure training workloads with explicit timing, valid-token counts and evaluation records.
+
+**[Try in your browser](https://rdunbar01.github.io/Nexus-Benchmark-Token-Studio/Nexus_Benchmark_Token_Studio_v1_Browser.html)** · [Download the desktop components](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/tree/main/releases/1.0.1) · [README](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/blob/main/README.md)
+
+Open the trial to inspect the interface and choose **Check WebGPU adapter**. No Python installation is needed. The browser benchmark creates a disposable scratch model and uses synthetic tokens; no model or corpus download is needed for that fixture.
+
+Native package 1.0.1; browser edition 1.
+
+## What it does
+
+- A disposable browser scratch-model benchmark using synthetic tokens.
+- Installed PyTorch tests for supported native workloads.
+- Separate reporting of warm-up, training, evaluation and generation measurements.
+- Exportable evidence for comparing settings without counting padding as useful tokens.
+
+## Engineering contribution
+
+A reproducible measurement workflow for small-model development. It distinguishes synthetic speed tests from loaded-model and corpus evaluation so that a tokens-per-second figure has a defined workload behind it.
+
+## Why a single HTML file?
+
+The browser edition packages its interface, JavaScript, CSS and WGSL kernels in one HTML file. This makes online trials easy to open, link to and inspect without a build step or runtime CDN. The file contains the browser engine, not model weights or the native PyTorch backend.
+
+Use a compatible WebGPU browser over HTTPS. This browser fixture is a synthetic benchmark, not a GGUF loader or a corpus evaluation. Runtime network requests, native hardware monitoring and local-server bridges are disabled. Loaded-model and corpus workloads require the full installed application and its supported native PyTorch path.
+
+[English](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/wiki/Home) · [Français](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/wiki/Home.fr) · [日本語](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/wiki/Home.ja) · [한국어](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/wiki/Home.ko)
+
+## Python and native runtime requirements
+
+- **Recommended launcher: standard 64-bit CPython 3.12.** The installer advertises Python **3.11–3.14**, but the bootstrap itself does not enforce that version range. Opening the installer with another version is not evidence that the native backend is compatible.
+- **New AMD runtime installation requires standard, non-free-threaded, 64-bit CPython 3.11–3.14** on Windows 11 **25H2**. Existing runtimes are tested before that installation gate and are reused only when the runtime probe passes; their Python must match their installed PyTorch wheels. No wider Python-version compatibility is certified here.
+- The packaged native probe expects **PyTorch 2.14.0+rocm10.1.0**, HIP and the configured RX 7900 XT/XTX device, then performs a finite FP32 forward/backward check. Python, AMD drivers and compiler prerequisites are not installed or changed by this package. Check the [official AMD compatibility matrix](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html) for the exact OS/GPU/driver combination.
+
+These are installer/runtime conditions, not completed physical Windows, WebView2, Radeon or full-model qualification. A successful probe does not qualify every precision, compilation mode or workload.
+
+
+## Purpose
+
+Benchmark scratch-model training and supported native workloads. The browser edition uses disposable scratch models and synthetic tokens; it is not a general inference loader or a loaded-model evaluator.
+
+## Choose an edition
+
+### Browser edition
+
+Use a compatible WebGPU browser over HTTPS. This browser fixture is a synthetic benchmark, not a GGUF loader or a corpus evaluation. Runtime network requests, native hardware monitoring and local-server bridges are disabled. Loaded-model and corpus workloads require the full installed application and its supported native PyTorch path.
+
+### Installed edition
+
+Download every file in the [1.0.1 package](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/tree/main/releases/1.0.1) together, retaining the supplied layout. Keep all numbered `.nxd` data parts beside [Start_Nexus.py](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/blob/main/releases/1.0.1/Start_Nexus.py) and run `python Start_Nexus.py` with the supported interpreter. Read the [matching guide](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/blob/main/releases/1.0.1/README.md) and installation summary before confirming. Each `.nxd` part is at most **10,000,000 bytes**; each individual distributed file, before installation, is smaller than **20,000,000 bytes**. The complete archive, reconstructed application, installed files and downloaded models can be larger. Do not mix releases. Native PyTorch settings and tests belong to the installed edition, not the HTML-only trial.
+
+## Evidence and limits
+
+CPU regression and static/DOM checks are not physical Windows/Radeon/WebGPU validation. Compare only equivalent model, corpus, context, batch, precision and backend conditions. Training/recovery, prompt processing and token generation rates are different measurements. No universal compatibility or maximum speed is guaranteed.
+
+## Use and attribution
+
+Rich Dunbar / Nexus Emerging Technology. Personal use and internal commercial testing and evaluation are permitted for Nexus-owned material. Distribution, modification, production deployment and other commercial use require express written consent. Third-party licenses and previously granted rights remain unchanged. [license](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/blob/main/LICENSE) · [evaluation permission (English)](https://github.com/RDunbar01/Nexus-Benchmark-Token-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
